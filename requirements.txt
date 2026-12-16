@@ -1,5 +1,7 @@
+
 Flask
 Flask-SQLAlchemy
 Flask-Login
-PyMySQL
 openpyxl
+gunicorn
+psycopg[binary]
