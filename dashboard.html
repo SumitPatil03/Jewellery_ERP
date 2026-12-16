@@ -1,0 +1,24 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Jewellery ERP Dashboard</h1>
+
+<div class="cards">
+    <div class="card">
+        <h3>Total Customers</h3>
+        <h2>{{ customers }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Items</h3>
+        <h2>{{ items }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Sales Bills</h3>
+        <h2>{{ sales }}</h2>
+    </div>
+</div>
+
+{% endblock %}

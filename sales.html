@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Jewellery Sales Entry</h1>
+
+<form method="POST" class="form-box">
+
+    <input name="invoice_no"
+           placeholder="Invoice Number" required>
+
+    <input name="customer_name"
+           placeholder="Customer Name">
+
+    <select name="item_id" required>
+        <option value="">Select Jewellery Item</option>
+        {% for i in items %}
+        <option value="{{ i.id }}">
+            {{ i.item_name }} - Stock {{ i.stock_qty }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <input name="quantity"
+           type="number" min="1"
+           placeholder="Quantity" required>
+
+    <input name="total_amount"
+           type="number" step="0.01"
+           placeholder="Total Amount" required>
+
+    <button type="submit">Save Sales Entry</button>
+
+</form>
+
+<h2>Sales Records</h2>
+
+<table>
+<tr>
+    <th>Invoice</th>
+    <th>Customer</th>
+    <th>Item</th>
+    <th>Quantity</th>
+    <th>Amount</th>
+    <th>Date</th>
+</tr>
+
+{% for s in records %}
+<tr>
+    <td>{{ s.invoice_no }}</td>
+    <td>{{ s.customer_name }}</td>
+    <td>{{ s.item_name }}</td>
+    <td>{{ s.quantity }}</td>
+    <td>₹{{ s.total_amount }}</td>
+    <td>{{ s.sale_date }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

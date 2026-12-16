@@ -1,0 +1,20 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<div class="form-box">
+    <h1>Jewellery ERP Login</h1>
+
+    <form method="POST">
+        <input name="username"
+               placeholder="Username" required>
+
+        <input name="password"
+               type="password"
+               placeholder="Password" required>
+
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jewellery ERP</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% if current_user.is_authenticated %}
+<div class="sidebar">
+    <h2>💎 Jewellery ERP</h2>
+    <a href="/">Dashboard</a>
+    <a href="/customers">Customers</a>
+    <a href="/items">Items</a>
+    <a href="/sales">Sales</a>
+    <a href="/export/customers">Customer Excel</a>
+    <a href="/export/items">Item Excel</a>
+    <a href="/export/sales">Sales Excel</a>
+    <a href="/logout">Logout</a>
+</div>
+{% endif %}
+
+<div class="main">
+    {% for message in get_flashed_messages() %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

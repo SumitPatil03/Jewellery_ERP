@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Customer Management</h2>
+
+<h3>Import Customers from Excel</h3>
+
+<form action="{{ url_for('import_customers') }}"
+      method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".xlsx" required>
+    <button type="submit">Import Customers</button>
+</form>
+
+<hr>
+
+<h3>Add New Customer</h3>
+
+<form method="POST">
+    <input type="text" name="name" placeholder="Customer Name" required>
+    <input type="text" name="phone" placeholder="Phone">
+    <input type="text" name="address" placeholder="Address">
+    <button type="submit">Save Customer</button>
+</form>
+
+<p>
+    <a href="{{ url_for('export_excel', kind='customers') }}">
+        Export Customers Excel
+    </a>
+</p>
+
+<h3>Customer List</h3>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Address</th>
+    </tr>
+
+    {% for x in records %}
+    <tr>
+        <td>{{ x.id }}</td>
+        <td>{{ x.name }}</td>
+        <td>{{ x.phone }}</td>
+        <td>{{ x.address }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
